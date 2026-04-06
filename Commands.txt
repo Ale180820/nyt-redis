@@ -1,0 +1,4 @@
+docker compose up -d
+python scripts/load_articles.py
+python scripts/load_comments.py
+python scripts/create_indexes.py

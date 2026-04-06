@@ -1,0 +1,28 @@
+##RediSearch
+
+##Búsquedas sencillas
+    ##Busqueda de todos los comentarios que tengan el nombre de sección igual a Politics
+    FT.SEARCH idx_comments "@sectionName:{Politics}"
+
+    ##Comentarios con más de 10 recomendaciones 
+    FT.SEARCH idx_comments "@recommendations:[(10 +inf]"
+
+    ##Comentarios con menos de 300 caracteres
+    FT.SEARCH idx_comments "@commentLength:[-inf 300]"
+
+    ##Comentarios que sean de un artículo con un rango de palabras entre 500 y 1000
+    FT.SEARCH idx_comments "@articleWordCount:[100 300]"
+
+
+##Búsquedas complejas
+
+    ##Comentarios con la palabra simptoms o similares que pertenezcan a la sección de Sunday Review
+    FT.SEARCH idx_comments "%simptoms% @sectionName:{Sunday Review}"
+
+##Agregaciones simples
+    ##
+    FT.AGGREGATE idx_comments "*" GROUPBY 0 REDUCE MAX 1 @recommendations AS max_recommendations
+
+
+
+##Agregaciones complejas
